@@ -185,7 +185,7 @@ function App() {
   return (
     <main className="dashboard">
 
-      {/* Header */}
+      
 
       <header className="dashboard-header">
         <div>
@@ -201,7 +201,7 @@ function App() {
         </div>
       </header>
 
-      {/* Statistics */}
+      
 
       <section className="stats-grid">
 
@@ -222,7 +222,6 @@ function App() {
 
       </section>
 
-      {/* API Testing Playground */}
 
       <section className="playground-section">
 
@@ -254,7 +253,7 @@ function App() {
 
         </div>
 
-        {/* API Test Result */}
+      
 
         {testResult && (
           <div className={`test-result ${testResult.type}`}>
