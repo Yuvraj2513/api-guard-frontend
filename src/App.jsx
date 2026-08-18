@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
 import "./App.css";
+
+
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -16,19 +28,24 @@ function App() {
   const [error, setError] = useState("");
   const [testResult, setTestResult] = useState(null);
   const [retryCountdown, setRetryCountdown] = useState(0);
+  const [analytics, setAnalytics] = useState([]);
 
   
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const [statsResponse, logsResponse] = await Promise.all([
-          axios.get(`${API_URL}/api/stats`),
-          axios.get(`${API_URL}/api/logs`),
-        ]);
-
+        const [statsResponse, logsResponse, analyticsResponse] =
+          await Promise.all([
+            axios.get(`${API_URL}/api/stats`),
+            axios.get(`${API_URL}/api/logs`),
+            axios.get(`${API_URL}/api/analytics`),
+          ]);
+      
         setStats(statsResponse.data.stats);
         setLogs(logsResponse.data.logs);
+        setAnalytics(analyticsResponse.data.analytics);
+      
         setError("");
       } catch (error) {
         console.error("Failed to fetch dashboard data:", error);
