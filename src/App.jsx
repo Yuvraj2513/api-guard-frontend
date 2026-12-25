@@ -33,37 +33,39 @@ function App() {
   
 
   useEffect(() => {
-    const fetchDashboardData = async () => {
+    const controller = new AbortController();
+    let timeoutId;
+
+    const poll = async () => {
       try {
-        const [statsResponse, logsResponse, analyticsResponse] =
-          await Promise.all([
-            axios.get(`${API_URL}/api/stats`),
-            axios.get(`${API_URL}/api/logs`),
-            axios.get(`${API_URL}/api/analytics`),
-          ]);
-      
-        setStats(statsResponse.data.stats);
-        setLogs(logsResponse.data.logs);
-        setAnalytics(analyticsResponse.data.analytics);
-      
-        setError("");
-      } catch (error) {
-        console.error("Failed to fetch dashboard data:", error);
-        setError("Failed to connect to API Guard backend.");
+        const [stats, logs, analytics] = await Promise.all([
+          axios.get(`${API_URL}/api/stats`, { signal: controller.signal }),
+          axios.get(`${API_URL}/api/logs`, { signal: controller.signal }),
+          axios.get(`${API_URL}/api/analytics`, { signal: controller.signal }),
+        ]);
+
+        if (!controller.signal.aborted) {
+          setStats(stats.data.stats);
+          setLogs(logs.data.logs);
+          setAnalytics(analytics.data.analytics);
+          setError("");
+        }
+      } catch (err) {
+        if (!axios.isCancel(err)) {
+          setError("Failed to connect to API Guard backend.");
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          timeoutId = setTimeout(poll, 3000);
+        }
       }
     };
 
-    // First fetch immediately
-    fetchDashboardData();
-
-    // Refresh every 3 seconds
-    const interval = setInterval(fetchDashboardData, 3000);
-
-    // Cleanup
+    poll();
     return () => {
-      clearInterval(interval);
+      controller.abort();
+      clearTimeout(timeoutId);
     };
   }, []);
 
