@@ -1,15 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-} from "recharts";
+import "recharts";
 import "./App.css";
 
 
@@ -28,7 +19,7 @@ function App() {
   const [error, setError] = useState("");
   const [testResult, setTestResult] = useState(null);
   const [retryCountdown, setRetryCountdown] = useState(0);
-  const [analytics, setAnalytics] = useState([]);
+  const [, setAnalytics] = useState([]);
 
   
 
@@ -207,10 +198,8 @@ function App() {
       <header className="dashboard-header">
         <div>
           <h1>🛡️ API Guard</h1>
-
-          <p>
-            Real-time API rate limiting and monitoring dashboard
-          </p>
+          <p className="subtitle">High-performance API protection and monitoring</p>
+          <p>Real-time traffic analysis and rate limiting dashboard</p>
         </div>
 
         <div className="status">
