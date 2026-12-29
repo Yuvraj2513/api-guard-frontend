@@ -27,13 +27,21 @@ body {
 
 .dashboard-header h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 36px;
   color: #ffffff;
+  font-weight: 800;
+}
+
+.dashboard-header .subtitle {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: #94a3b8;
 }
 
 .dashboard-header p {
-  margin-top: 8px;
-  color: #94a3b8;
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 14px;
 }
 
 .status {
